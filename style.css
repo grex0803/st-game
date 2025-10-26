@@ -1,0 +1,343 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Press Start 2P', cursive;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+    background: #000;
+    color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    image-rendering: pixelated;
+}
+
+#game-container {
+    position: relative;
+    width: 800px;
+    height: 600px;
+    border: 4px solid #8a2be2;
+    box-shadow: 
+        0 0 30px rgba(139, 0, 0, 0.6),
+        inset 0 0 50px rgba(138, 43, 226, 0.3);
+    background: #0a0a12;
+    image-rendering: pixelated;
+    overflow: hidden;
+}
+
+#game-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+}
+
+#flashlight-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+        circle at 50% 50%,
+        transparent 80px,
+        rgba(0, 0, 0, 0.95) 200px
+    );
+    pointer-events: none;
+    z-index: 5;
+    transition: all 0.1s;
+}
+
+#ui-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.lives {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    gap: 5px;
+}
+
+.life {
+    width: 16px;
+    height: 16px;
+    background: #c41e3a;
+    border-radius: 0;
+    box-shadow: 
+        0 0 4px #ff0055,
+        1px 1px 0 #000;
+    border: 2px solid #ff4a6a;
+    image-rendering: pixelated;
+}
+
+.life.lost {
+    background: #333;
+    box-shadow: 1px 1px 0 #000;
+    border-color: #666;
+}
+
+#distance-meter {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 10px;
+    color: #8a2be2;
+    text-shadow: 1px 1px 0 #000;
+    background: rgba(10, 10, 26, 0.9);
+    padding: 4px 8px;
+    border-radius: 0;
+    border: 2px solid #8a2be2;
+    box-shadow: 1px 1px 0 #000;
+}
+
+#controls-hint {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    font-size: 8px;
+    color: #aaa;
+    background: rgba(10, 10, 26, 0.9);
+    padding: 4px 6px;
+    border-radius: 0;
+    border: 1px solid #4a4a6a;
+    box-shadow: 1px 1px 0 #000;
+}
+
+#objective {
+    position: absolute;
+    top: 40px;
+    left: 10px;
+    font-size: 8px;
+    color: #4aff4a;
+    text-shadow: 1px 1px 0 #000;
+    background: rgba(10, 10, 26, 0.9);
+    padding: 4px 6px;
+    border-radius: 0;
+    border: 1px solid #4aff4a;
+    box-shadow: 1px 1px 0 #000;
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: 
+        linear-gradient(45deg, #0a0a12 25%, transparent 25%),
+        linear-gradient(-45deg, #0a0a12 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #0a0a12 75%),
+        linear-gradient(-45deg, transparent 75%, #0a0a12 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    z-index: 20;
+    text-align: center;
+}
+
+#start-screen {
+    background: 
+        radial-gradient(circle at 20% 80%, #2a0a1a 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, #0a0a2a 0%, transparent 50%),
+        linear-gradient(45deg, #0a0a12 25%, transparent 25%),
+        linear-gradient(-45deg, #0a0a12 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #0a0a12 75%),
+        linear-gradient(-45deg, transparent 75%, #0a0a12 75%);
+    background-size: 100% 100%, 100% 100%, 20px 20px, 20px 20px, 20px 20px, 20px 20px;
+    background-position: 0 0, 0 0, 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+#game-over-screen, #win-screen, #final-cutscene {
+    display: none;
+}
+
+h1 {
+    font-size: 24px;
+    color: #c41e3a;
+    text-shadow: 
+        2px 2px 0 #000,
+        0 0 10px #ff0055;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: 16px;
+    color: #8a2be2;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 0 #000;
+}
+
+p {
+    font-size: 10px;
+    margin-bottom: 10px;
+    max-width: 90%;
+    line-height: 1.4;
+    color: #e0e0e0;
+    text-shadow: 1px 1px 0 #000;
+}
+
+.controls {
+    margin-top: 15px;
+    font-size: 8px;
+    color: #aaa;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 6px 12px;
+    border-radius: 0;
+    border: 1px solid #8a2be2;
+    box-shadow: 1px 1px 0 #000;
+}
+
+button {
+    background: linear-gradient(45deg, #4a0a2a, #8a2be2);
+    color: #fff;
+    border: 2px solid #b46aff;
+    padding: 8px 16px;
+    font-size: 10px;
+    cursor: pointer;
+    margin-top: 15px;
+    border-radius: 0;
+    text-shadow: 1px 1px 0 #000;
+    box-shadow: 2px 2px 0 #000;
+    transition: all 0.1s;
+    pointer-events: auto;
+    image-rendering: pixelated;
+}
+
+button:hover {
+    background: linear-gradient(45deg, #8a2be2, #4a0a2a);
+    box-shadow: 3px 3px 0 #000;
+    transform: translate(-1px, -1px);
+}
+
+button:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 #000;
+}
+
+/* Катсцена */
+#cutscene-content {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    width: 95%;
+    margin-bottom: 20px;
+    gap: 8px;
+}
+
+.character-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+.character-group.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.pixel-character {
+    width: 48px;
+    height: 72px;
+    margin: 5px;
+    position: relative;
+    image-rendering: pixelated;
+    transform: scale(1);
+    transition: all 0.3s ease;
+}
+
+.name-tag {
+    margin-top: 6px;
+    font-size: 8px;
+    color: #fff;
+    text-shadow: 1px 1px 0 #000;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 2px 4px;
+    border: 1px solid currentColor;
+    box-shadow: 1px 1px 0 #000;
+}
+
+#cutscene-text {
+    font-size: 12px;
+    color: #ffffff;
+    max-width: 90%;
+    min-height: 40px;
+    text-shadow: 1px 1px 0 #000;
+    margin-top: 15px;
+    background: rgba(0, 0, 0, 0.9);
+    padding: 8px 16px;
+    border-radius: 0;
+    border: 2px solid #00ffff;
+    box-shadow: 2px 2px 0 #000;
+    line-height: 1.4;
+}
+
+#skip-cutscene {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    font-size: 8px;
+    padding: 4px 8px;
+}
+
+.eleven-power {
+    animation: powerGlow 0.3s infinite alternate;
+    box-shadow: 
+        0 0 10px #ffffff,
+        2px 2px 0 #000 !important;
+}
+
+.demogorgon-hurt {
+    animation: shake 0.1s infinite;
+    filter: brightness(1.5);
+}
+
+@keyframes powerGlow {
+    from { 
+        box-shadow: 
+            0 0 5px #8a4aff,
+            2px 2px 0 #000;
+        transform: scale(1);
+    }
+    to { 
+        box-shadow: 
+            0 0 15px #ffffff,
+            3px 3px 0 #000;
+        transform: scale(1.05);
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0) rotate(0) scale(1); }
+    25% { transform: translateX(-2px) rotate(-0.5deg) scale(1.01); }
+    50% { transform: translateX(2px) rotate(0.5deg) scale(1.01); }
+    75% { transform: translateX(-2px) rotate(-0.5deg) scale(1.01); }
+}
+
+.hidden {
+    opacity: 0.3;
+    filter: blur(1px);
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stranger Things: The Upside Down</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas" width="800" height="600"></canvas>
+        <div id="flashlight-effect"></div>
+        
+        <div id="ui-overlay">
+            <div class="lives">
+                <div class="life" id="life-1"></div>
+                <div class="life" id="life-2"></div>
+                <div class="life" id="life-3"></div>
+            </div>
+            <div id="distance-meter">Демогоргон: ???</div>
+            <div id="controls-hint">WASD - двигаться | Синие зоны - укрытие</div>
+            <div id="objective">Цель: Найти портал!</div>
+        </div>
+        
+        <div id="start-screen" class="screen">
+            <h1>STRANGER THINGS</h1>
+            <h2>THE UPSIDE DOWN</h2>
+            <p>Уилл Байерс застрял в Изнанке. Демогоргон охотится за тобой.</p>
+            <p>Доберись до портала, скрывайся в тенях, избегай монстра.</p>
+            <button id="start-button">НАЧАТЬ ИГРУ</button>
+            <div class="controls">Управление: W A S D | Скрываться в синих зонах</div>
+        </div>
+        
+        <div id="game-over-screen" class="screen">
+            <h1>GAME OVER</h1>
+            <p>Демогоргон поглотил тебя...</p>
+            <button id="restart-button">ПОПРОБОВАТЬ СНОВА</button>
+        </div>
+        
+        <div id="win-screen" class="screen">
+            <h1>ПОБЕДА!</h1>
+            <p>Ты смог выбраться из Изнанки!</p>
+            <button id="play-again-button">ИГРАТЬ СНОВА</button>
+        </div>
+
+        <div id="final-cutscene" class="screen">
+            <h2>ФИНАЛЬНАЯ СЦЕНА</h2>
+            <div id="cutscene-content">
+                <div class="character-group" id="will-group">
+                    <div class="pixel-character" id="will-cutscene"></div>
+                    <div class="name-tag">Уилл</div>
+                </div>
+                <div class="character-group" id="friends-group">
+                    <div class="pixel-character" id="joyce-cutscene"></div>
+                    <div class="pixel-character" id="mike-cutscene"></div>
+                    <div class="pixel-character" id="lucas-cutscene"></div>
+                    <div class="pixel-character" id="dustin-cutscene"></div>
+                    <div class="name-tag">Друзья</div>
+                </div>
+                <div class="character-group" id="demogorgon-group">
+                    <div class="pixel-character" id="demogorgon-cutscene"></div>
+                    <div class="name-tag">Демогоргон</div>
+                </div>
+                <div class="character-group" id="eleven-group">
+                    <div class="pixel-character" id="eleven-cutscene"></div>
+                    <div class="name-tag">Одиннадцать</div>
+                </div>
+            </div>
+            <div id="cutscene-text">Уилл возвращается домой...</div>
+            <button id="skip-cutscene">ПРОПУСТИТЬ</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+</body>
+</html>
